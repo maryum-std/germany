@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>German Universities – English Bachelor Programs</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Code+Pro:wght@400;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+  :root {
+    --bg: #f5f2ec;
+    --surface: #ffffff;
+    --surface2: #f0ede6;
+    --border: #c8c0b0;
+    --border-dark: #888070;
+    --ink: #1a1714;
+    --ink2: #3a3530;
+    --muted: #7a7268;
+    --accent: #1a1714;
+    --warn-bg: #1a1714;
+    --warn-text: #f5f2ec;
+    --ok-bg: #1a1714;
+    --ok-text: #f5f2ec;
+    --stripe: #ede9e0;
+    --tag-bg: #1a1714;
+    --tag-text: #f5f2ec;
+    --crossed-bg: #e8e4dc;
+    --crossed-text: #aaa49a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 3rem 2rem 5rem;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 27px,
+        rgba(0,0,0,0.03) 27px,
+        rgba(0,0,0,0.03) 28px
+      );
+  }
+
+  header {
+    max-width: 1500px;
+    margin: 0 auto 3rem;
+    border-top: 4px solid var(--ink);
+    border-bottom: 1px solid var(--border-dark);
+    padding: 1.5rem 0 1.2rem;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2.4rem);
+    font-weight: 900;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+
+  header p {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-family: 'Source Code Pro', monospace;
+    letter-spacing: 0.3px;
+  }
+
+  .note-box {
+    max-width: 1500px;
+    margin: 0 auto 2rem;
+    background: var(--ink);
+    color: #f0ede6;
+    border: none;
+    padding: 1rem 1.4rem;
+    font-size: 0.75rem;
+    line-height: 1.7;
+    font-family: 'Source Code Pro', monospace;
+  }
+
+  .note-box strong { color: #fff; font-weight: 700; }
+
+  .wrapper {
+    max-width: 1500px;
+    margin: 0 auto;
+    overflow-x: auto;
+    border: 2px solid var(--ink);
+    background: var(--surface);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.72rem;
+    min-width: 1280px;
+  }
+
+  thead tr {
+    background: var(--ink);
+  }
+
+  th {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.58rem;
+    font-weight: 600;
+    color: #f5f2ec;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.9rem 0.7rem;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  th:first-child { padding-left: 1.2rem; }
+
+  tbody tr:nth-child(even) { background: var(--stripe); }
+  tbody tr:hover { background: #e0dbd0; }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+  tbody tr:last-child { border-bottom: none; }
+
+  td {
+    padding: 0.7rem 0.7rem;
+    vertical-align: top;
+    line-height: 1.5;
+    color: var(--ink2);
+  }
+
+  td:first-child { padding-left: 1.2rem; }
+
+  .num {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .uni-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 0.8rem;
+    line-height: 1.3;
+  }
+
+  .uni-sub {
+    font-size: 0.63rem;
+    color: var(--muted);
+    margin-top: 2px;
+    font-family: 'Source Code Pro', monospace;
+  }
+
+  .city {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.68rem;
+    color: var(--ink2);
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  .degree-badge {
+    display: inline-block;
+    background: var(--ink);
+    color: #f5f2ec;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.58rem;
+    padding: 2px 6px;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+    font-weight: 600;
+  }
+
+  .prog-name {
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+    font-family: 'Libre Baskerville', serif;
+  }
+
+  .note {
+    display: block;
+    font-size: 0.62rem;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.4;
+    font-family: 'Source Code Pro', monospace;
+  }
+
+  /* Language badges */
+  .lang-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    font-family: 'Source Code Pro', monospace;
+    padding: 2px 6px;
+    margin: 1px 2px 1px 0;
+    white-space: nowrap;
+    border: 1px solid var(--ink);
+  }
+
+  .eng { background: var(--ink); color: #f5f2ec; }
+  .c1  { background: #f5f2ec; color: var(--ink); border: 1.5px solid var(--ink); font-weight: 700; }
+  .b2  { background: #f5f2ec; color: var(--ink); }
+  .german { background: var(--border); color: var(--ink2); }
+
+  /* Portal badges */
+  .portal-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    font-family: 'Source Code Pro', monospace;
+    padding: 2px 7px;
+    border: 1px solid var(--ink);
+    white-space: nowrap;
+    margin-bottom: 3px;
+    font-weight: 600;
+  }
+
+  .via-uniassist { background: var(--ink); color: #f5f2ec; }
+  .via-vpd { background: #f5f2ec; color: var(--ink); border: 1.5px dashed var(--ink); }
+  .direct { background: #f5f2ec; color: var(--ink); }
+  .hochschulstart { background: #3a3530; color: #f5f2ec; }
+
+  /* NC badges */
+  .nc-free { 
+    font-family: 'Source Code Pro', monospace; 
+    font-size: 0.65rem; 
+    font-weight: 700; 
+    color: var(--ink);
+    background: #c8f0c0;
+    padding: 1px 5px;
+    border: 1px solid #406040;
+    display: inline-block;
+  }
+  .nc-restricted { 
+    font-family: 'Source Code Pro', monospace; 
+    font-size: 0.65rem; 
+    font-weight: 700; 
+    color: #f5f2ec;
+    background: #1a1714;
+    padding: 1px 5px;
+    display: inline-block;
+  }
+  .nc-proc { 
+    font-family: 'Source Code Pro', monospace; 
+    font-size: 0.65rem; 
+    font-weight: 700;
+    color: var(--ink);
+    background: #ece8c0;
+    padding: 1px 5px;
+    border: 1px solid #706828;
+    display: inline-block;
+  }
+
+  .fee {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.68rem;
+    color: var(--ink);
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  .fee .extra {
+    display: block;
+    color: var(--muted);
+    font-size: 0.6rem;
+    margin-top: 2px;
+    font-weight: 400;
+    white-space: normal;
+  }
+
+  .fee .surcharge {
+    display: block;
+    color: #8B0000;
+    font-size: 0.6rem;
+    margin-top: 2px;
+    font-weight: 600;
+    white-space: normal;
+  }
+
+  .add-req { font-size: 0.68rem; line-height: 1.55; color: var(--ink2); }
+
+  .deadline-cell { font-size: 0.68rem; }
+  .deadline-cell .sem { 
+    font-family: 'Source Code Pro', monospace; 
+    font-size: 0.6rem; 
+    color: var(--muted); 
+    display: block; 
+    margin-bottom: 2px; 
+  }
+  .deadline-cell .date { 
+    color: var(--ink); 
+    font-weight: 700; 
+    font-family: 'Source Code Pro', monospace; 
+    font-size: 0.68rem; 
+  }
+
+  .aptitude-tag {
+    display: inline-block;
+    background: var(--ink);
+    color: #f5f2ec;
+    font-size: 0.6rem;
+    font-family: 'Source Code Pro', monospace;
+    padding: 2px 6px;
+    margin-bottom: 2px;
+  }
+
+  .interview-tag {
+    display: inline-block;
+    background: #3a3530;
+    color: #f5f2ec;
+    font-size: 0.6rem;
+    font-family: 'Source Code Pro', monospace;
+    padding: 2px 6px;
+    margin-bottom: 2px;
+  }
+
+  .none-tag {
+    font-size: 0.65rem;
+    color: var(--muted);
+    font-family: 'Source Code Pro', monospace;
+  }
+
+  /* Crossed rows */
+  .crossed { background: var(--crossed-bg) !important; opacity: 0.75; }
+  .crossed:hover { background: #ddd8cc !important; }
+  .crossed .uni-name { color: var(--crossed-text); text-decoration: line-through; }
+  .crossed .city { color: var(--crossed-text); }
+  .crossed td { color: var(--crossed-text); }
+
+  .warn-text { color: #8B0000; font-weight: 700; font-size: 0.73rem; }
+
+  /* Section divider rows */
+  .section-divider td {
+    background: var(--ink);
+    color: #f5f2ec;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.35rem 1.2rem;
+  }
+
+  footer {
+    max-width: 1500px;
+    margin: 2.5rem auto 0;
+    font-size: 0.7rem;
+    color: var(--muted);
+    line-height: 1.8;
+    border-top: 2px solid var(--ink);
+    padding-top: 1.2rem;
+    font-family: 'Source Code Pro', monospace;
+  }
+
+  footer strong { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>German Universities — English-Only Bachelor Programs</h1>
+  <p>International applicant reference · Pure English-taught bachelor programs only · Verify all details on official university websites before applying · WS 2026/27</p>
+</header>
+
+<div class="note-box">
+  <strong>⚠ IMPORTANT NOTES:</strong><br>
+  (1) <strong>Frankfurt UAS</strong> — NO English bachelor programs; all bachelor programs are German-only. Crossed out.<br>
+  (2) <strong>TU Darmstadt B.Sc. Cognitive Science</strong> — German-taught (DSH-2 required). Crossed out.<br>
+  (3) <strong>FH South Westphalia</strong> — All bachelor programs in German. English-taught programs are Masters only. Crossed out.<br>
+  (4) <strong>Leuphana University Lüneburg</strong> — Removed per instructions.<br>
+  (5) <strong>APS certificate</strong> mandatory for applicants from India 🇮🇳, China 🇨🇳, Vietnam 🇻🇳 at most universities.<br>
+  (6) <strong>SAT/GRE/GMAT</strong> — Not required by any listed program for bachelor admission.<br>
+  (7) <strong>Deadlines</strong> listed are for WS 2026/27 (winter intake). Always confirm on official portals before applying.<br>
+  (8) Pakistani A-Level / FSc holders typically need IBCC equivalency + uni-assist verification — confirm with each university.
+</div>
+
+<div class="wrapper">
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>University</th>
+      <th>Campus / City</th>
+      <th>Degree</th>
+      <th>Program Name</th>
+      <th>Language Requirement</th>
+      <th>Application Deadline (Non-EU)</th>
+      <th>How to Apply</th>
+      <th>NC / Restricted?</th>
+      <th>Semester Fee</th>
+      <th>Additional Requirements</th>
+      <th>Aptitude / Interview</th>
+    </tr>
+  </thead>
+  <tbody>
+
+  <tr class="section-divider"><td colspan="12">— Bavaria —</td></tr>
+
+    <!-- 01 OTH Regensburg ICS -->
+    <tr>
+      <td class="num">01</td>
+      <td>
+        <div class="uni-name">OTH Regensburg</div>
+        <div class="uni-sub">Univ. of Applied Sciences</div>
+      </td>
+      <td><span class="city">Regensburg, Bavaria</span></td>
+      <td><span class="degree-badge">B.Sc.</span></td>
+      <td>
+        <span class="prog-name">International Computer Science (ICS)</span>
+        <span class="note">7-semester program; strong industry links</span>
+      </td>
+      <td>
+        <span class="lang-badge eng">English B1/B2</span>
+        <span class="note">No German req. for admission. B2 preferred. German useful for daily life.</span>
+      </td>
+      <td>
+        <div class="deadline-cell">
+          <span class="sem">WS only (winter intake)</span>
+          <span class="date">~15 July (Non-EU)</span>
+          <span class="note">Apply via Hochschulstart first, then OTH portal</span>
+        </div>
+      </td>
+      <td>
+        <span class="portal-badge hochschulstart">Hochschulstart.de</span>
+        <span class="note">+ OTH own portal. International degrees → VPD via uni-assist (pre-check recommended). Fee: €75 first app, €30 each additional.</span>
+      </td>
+      <td><span class="nc-restricted">NC – Restricted</span><span class="note">Selection via Hochschulstart</span></td>
+      <td>
+        <div class="fee">€201 / sem
+          <span class="surcharge">+ €500/sem Non-EU surcharge (English programs)</span>
+          <span class="extra">Total ~€701/sem for non-EU</span>
+        </div>
+      </td>
+      <td class="add-req">
+        • HZB equivalent required (Abitur-level)<br>
+        • International grades evaluated internally<br>
+        • APS mandatory: India / China / Vietnam<br>
+        • No SAT/GRE/GMAT required<br>
+        • No IELTS/TOEFL required formally (B1/B2 English prof. expected)
+      </td>
+      <td><span class="none-tag">None stated</span></td>
+    </tr>
+
+    <!-- 02 OTH Regensburg IME -->
+    <tr>
+      <td class="num">02</td>
+      <td>
+        <div class="uni-name">OTH Regensburg</div>
+        <div class="uni-sub">Univ. of Applied Sciences</div>
+      </td>
+      <td><span class="city">Regensburg, Bavaria</span></td>
+      <td><span class="degree-badge">B.Eng.</span></td>
+      <td><span class="prog-name">International Mechanical Engineering (IME)</span></td>
+      <td>
+        <span class="lang-badge eng">English B2</span>
+        <span class="note">No German required for admission</span>
+      </td>
+      <td>
+        <div class="deadline-cell">
+          <span class="sem">WS only</span>
+          <span class="date">~15 July (Non-EU)</span>
+        </div>
+      </td>
+      <td>
+        <span class="portal-badge hochschulstart">Hochschulstart.de</span>
+        <span class="note">+ OTH own portal. VPD via uni-assist for international degrees.</span>
+      </td>
+      <td><span class="nc-restricted">NC – Restricted</span></td>
+      <td>
+        <div class="fee">€201 / sem
+          <span class="surcharge">+ €500/sem Non-EU surcharge</span>
+        </div>
+      </td>
+      <td class="add-req">
+        • HZB equivalent required<br>
+        • APS mandatory: India / China / Vietnam<br>
+        • No SAT/GRE/GMAT<br>
+        • No formal IELTS needed (B2 English expected)
+      </td>
+      <td><span class="none-tag">None stated</span></td>
+    </tr>
+
+    <!-- 03 OTH Regensburg IEE -->
+    <tr>
+      <td class="num">03</td>
+      <td>
+        <div class="uni-name">OTH Regensburg</div>
+        <div class="uni-sub">Univ. of Applied Sciences</div>
+      </td>
+      <td><span class="city">Regensburg, Bavaria</span></td>
+      <td><span class="degree-badge">B.Eng.</span></td>
+      <td><span class="prog-name">International Electrical Engineering (IEE)</span></td>
+      <td>
+        <span class="lang-badge eng">English B2</span>
+        <span class="note">No German required for admission</span>
+      </td>
+      <td>
+        <div class="deadline-cell">
+          <span class="sem">WS only</span>
+          <span class="date">~15 July (Non-EU)</span>
+        </div>
+      </td>
+      <td>
+        <span class="portal-badge hochschulstart">Hochschulstart.de</span>
+        <span class="note">+ OTH portal. VPD via uni-assist for international degrees.</span>
+      </td>
+      <td><span class="nc-restricted">NC – Restricted</span></td>
+      <td>
+        <div class="fee">€201 / sem
+          <span class="surcharge">+ €500/sem Non-EU surcharge</span>
+        </div>
+      </td>
+      <td class="add-req">
+        • HZB equivalent required<br>
+        • APS mandatory: India / China / Vietnam<br>
+        • No SAT/GRE/GMAT<br>
+        • No formal IELTS needed (B2 English expected)
+      </td>
+      <td><span class="none-tag">None stated</span></td>
+    </tr>
+
+    <!-- 04 THI CS & AI -->
+    <tr>
+      <td class="num">04</td>
+      <td>
+        <div class="uni-name">THI – TH Ingolstadt</div>
+        <div class="uni-sub">Technische Hochschule Ingolstadt</div>
+      </td>
+      <td><span class="city">Ingolstadt, Bavaria</span></td>
+      <td><span class="degree-badge">B.Sc.</span></td>
+      <td>
+        <span class="prog-name">Computer Science and Artificial Intelligence</span>
+        <span class="note">Fully English; strong AI/ML focus; 7 semesters</span>
+      </td>
+      <td>
+        <span class="lang-badge eng">English B2 (required)</span>
+        <span class="note">No German required for admission. B2 certificate must be submitted. Learn German recommended for German job market.</span>
+      </td>
+      <td>
+        <div class="deadline-cell">
+          <span class="sem">WS: 2 May – 15 July</span>
+          <span class="date">15 July (Non-EU)</span>
+          <span class="note">Application window opens 2 May</span>
+        </div>
+      </td>
+      <td>
+        <span class="portal-badge via-vpd">VPD via uni-assist</span>
+        <span class="note">Get VPD first (4–6 wks), then apply via PRIMUSS portal. Uni-assist fee: €75 first, €30 each add.</span>
+      </td>
+      <td><span class="nc-free">NC-Free</span><span class="note">Open admission (if enrollment target met)</span></td>
+      <td>
+        <div class="fee">€800 / sem
+          <span class="surcharge">Non-EU tuition (from SS 2026). EU/EEA students pay no tuition.</span>
+        </div>
+      </td>
+      <td class="add-req">
+        • HZB equivalent required<br>
+        • English B2 certificate mandatory (IELTS/Cambridge/etc.)<br>
+        • APS mandatory: India / China / Vietnam<br>
+        • No SAT/GRE/GMAT<br>
+        • No German language required
+      </td>
+      <td><span class="none-tag">None stated</span></td>
+    </tr>
+
+    <!-- 05 FAU AI -->
+    <tr>
+      <td class="num">05</td>
+      <td>
+        <div class="uni-name">FAU Erlangen-Nürnberg</div>
+        <div class="uni-sub">Friedrich-Alexander-Universität</div>
+      </td>
+      <td><span class="city">Erlangen / Nuremberg, Bavaria</span></td>
+      <td><span class="degree-badge">B.Sc.</span></td>
+      <td>
+        <span class="prog-name">Artificial Intelligence</span>
+        <span class="note">Research-oriented; one of Germany's top universities</span>
+      </td>
+      <td>
+        <span class="lang-badge eng">English (program language)</span>
+        <span class="note">No IELTS/TOEFL required formally. English proficiency assessed via mandatory online aptitude test.</span>
+      </td>
+      <td>
+        <div class="deadline-cell">
+          <span class="sem">WS only — International</span>
+          <span class="date">31 May (Non-EU) ⚠ EARLY</span>
+          <span class="note">31 Aug for Germans/EU. International deadline is MUCH earlier. Miss it = out.</span>
+        </div>
+      </td>
+      <td>
+        <span class="portal-badge direct">FAU own portal (campo)</span>
+        <span class="note">Apply directly on campo.fau.de. Grades converted by FAU admissions. Uni-assist NOT required.</span>
+      </td>
+      <td><span class="nc-proc">Selection procedure</span><span class="note">HZB grade + online test score = min 140 pts combined</span></td>
+      <td>
+        <div class="fee">~€72–76 / sem
+          <span class="extra">No tuition fees. Very low semester contribution. Excellent value.</span>
+        </div>
+      </td>
+      <td class="add-req">
+        • HZB equivalent required (Abitur-level)<br>
+        • International grades converted by FAU internally<br>
+        • APS mandatory: India / China / Vietnam<br>
+        • No IELTS/TOEFL (assessed in online test)<br>
+        • No SAT/GRE/GMAT<br>
+        • No German language required
+      </td>
+      <td>
+        <span class="aptitude-tag">⚡ Online Aptitude Test</span>
+        <span class="note">Math + AI reasoning online test. Combined with HZB grade → min 140 points total. MANDATORY. Taken after application.</span>
+      </td>
+    </tr>
+
+    <!-- 06 TH Augsburg IIS -->
+    <tr>
+      <td class="num">06</td>
+      <td>
+        <div class="uni-name">TH Augsburg (THA)</div>
+        <div class="uni-sub">Augsburg Univ. of Applied Sciences</div>
+      </td>
+      <td><span class="city">Augsburg, Bavaria</span></td>
+      <td><span class="degree-badge">B.Sc.</span></td>
+      <td>
+        <span class="prog-name">International Information Systems</span>
+        <span class="note">Business IT focus; some German modules in upper semesters</span>
+      </td>
+      <td>
+        <span class="lang-badge b2">English B2 (recommended)</span>
+        <span class="note">No official English cert required at admission. B2 strongly recommended and improves selection score.</span>
+      </td>
+      <td>
+        <div class="deadline-cell">
+          <span class="sem">WS: Non-EU</span>
+          <span class="date">~15 July</span>
+          <span class="note">Allow 6 weeks for uni-assist VPD processing</span>
+        </div>
+      </td>
+      <td>
+        <span class="portal-badge via-vpd">VPD via uni-assist</span>
+        <span class="note">Then apply via THA HISinOne portal. Fee: €75 first, €30 each add.</span>
+      </td>
+      <td><span class="nc-restricted">NC – Restricted</span><span class="note">Selection by HZB average grade</span></td>
+      <td>
+        <div class="fee">~€100–120 / sem
+          <span class="extra">No tuition. Very low semester contribution.</span>
+        </div>
+      </td>
+      <td class="add-req">
+        • HZB equivalent + official translation required<br>
+        • VPD from uni-assist mandatory<br>
+        • APS mandatory: India / China / Vietnam<br>
+        • English B2+ cert improves selection score<br>
+        • No SAT/GRE/GMAT<br>
+        • No German required for admission
+      </td>
+      <td>
+        <span class="aptitude-tag">⚡ Online Aptitude Test</span>
+        <span class="note">Mandatory aptitude test link sent during application. Must complete within 2 weeks. Affects selection score.</span>
+      </td>
+    </tr>
+
+    <!-- 07 DIT AI -->
+    <tr>
+      <td class="num">07</td>
+      <td>
+        <div class="uni-name">DIT – Deggendorf Institute of Tech.</div>
+        <div class="uni-sub">TH Deggendorf</div>
+      </td>
+      <td><span class="city">Deggendorf, Bavaria</span></td>
+      <td><span class="degree-badge">B.Sc.</span></td>
+      <td>
+        <span class="prog-name">Artificial Intelligence</span>
+        <span class="note">~48% international students; very international campus; hybrid first semester possible</span>
+      </td>
+      <td>
+        <span class="lang-badge eng">English B2 (required)</span>
+        <span class="note">German A2 required by graduation (not for admission). No German needed at entry.</span>
+      </td>
+      <td>
+        <div class="deadline-cell">
+          <span class="sem">WS & SS (both intakes)</span>
+          <span class="date">~15 July (WS) — check PRIMUSS</span>
+        </div>
+      </td>
+      <td>
+        <span class="portal-badge direct">PRIMUSS Portal (direct)</span>
+        <span class="note">Apply via DIT PRIMUSS portal directly. Verify if uni-assist VPD needed — confirm on portal.</span>
+      </td>
+      <td><span class="nc-free">NC-Free</span><span class="note">Open admission; highly international</span></td>
+      <td>
+        <div class="fee">No tuition
+          <span class="extra">Low semester contribution only (~€50–80). Excellent value.</span>
+        </div>
+      </td>
+      <td class="add-req">
+        • HZB equivalent required<br>
+        • English B2 certificate required<br>
+        • German A2 by graduation (not for entry)<br>
+        • All exams must be taken on-campus<br>
+        • APS: confirm requirement for India/China/Vietnam<br>
+        • No SAT/GRE/GMAT
+      </td>
+      <td>
+        <span class="aptitude-tag">⚡ Math Admission Test</span>
+        <span class="note">Math test: differential calculus, linear algebra, probability theory, logic, CS basics at Abitur level. MANDATORY.</span>
+      </td>
+    </tr>
+
+    <!-- 08 University of Passau -->
+    <tr>
+      <td class="num">08</td>
+      <td>
+        <div class="uni-name">University of Passau</div>
+        <div class="uni-sub">Universität Passau</div>
+      </td>
+      <td><span class="city">Passau, Bavaria</span></td>
+      <td><span class="degree-badge">B.Sc.</span></td>
+      <td>
+        <span class="prog-name">Digital Transformation in Business and Society</span>
+        <span class="note">Majors: Management or Information Systems. English + integrated German language modules.</span>
+      </td>
+      <td>
+        <span class="lang-badge eng">English (program language)</span>
+        <span class="note">IELTS/TOEFL accepted. Also requires some German (integrated language courses).</span>
+      </td>
+      <td>
+        <div class="deadline-cell">
+          <span class="sem">WS only</span>
+          <span class="date">15 July (Non-EU)</span>
+          <span class="note">Apply via uni-assist. Fee: €75 first, €30 each add.</span>
+        </div>
+      </td>
+      <td>
+        <span class="portal-badge via-uniassist">uni-assist</span>
+        <span class="note">International students apply via uni-assist. Then enroll via Passau online portal.</span>
+      </td>
+      <td><span class="nc-free">NC-Free</span><span class="note">Open admission; no numerus clausus</span></td>
+      <td>
+        <div class="fee">~€156 / sem
+          <span class="extra">Very low semester fee. No tuition.</span>
+        </div>
+      </td>
+      <td class="add-req">
+        • HZB equivalent required<br>
+        • English proficiency proof (IELTS/TOEFL accepted)<br>
+        • APS mandatory: India / China / Vietnam<br>
+        • German language integrated in curriculum (not needed for entry)<br>
+        • No SAT/GRE/GMAT<br>
+        • Economics/tech background preferred
+      </td>
+      <td><span class="none-tag">None stated</span></td>
+    </tr>
+
+    <!-- 09 Coburg -->
+    <tr>
+      <td class="num">09</td>
+      <td>
+        <div class="uni-name">HS Coburg</div>
+        <div class="uni-sub">Coburg Univ. of Applied Sciences & Arts</div>
+      </td>
+      <td><span class="city">Coburg, Bavaria</span></td>
+      <td><span class="degree-badge">B.Eng.</span></td>
+      <td>
+        <span class="prog-name">Automation and Robotics</span>
+        <span class="note">Only English-taught bachelor at Coburg. All other bachelor programs are in German.</span>
+      </td>
+      <td>
+        <span class="lang-badge eng">IELTS 5.5 / B2 First 160</span>
+        <span class="note">English cert mandatory. German A1 module integrated in the program (required within studies).</span>
+      </td>
+      <td>
+        <div class="deadline-cell">
+          <span class="sem">WS: Non-EU</span>
+          <span class="date">15 July</span>
+        </div>
+      </td>
+      <td>
+        <span class="portal-badge via-vpd">VPD via uni-assist</span>
+        <span class="note">Get VPD first (4–6 wks), then apply via Coburg online portal.</span>
+      </td>
+      <td><span class="nc-free">NC-Free</span></td>
+      <td>
+        <div class="fee">€1,500–2,000 / sem
+          <span class="surcharge">⚠ Tuition fee for Non-EU (from SS 2025). High cost.</span>
+        </div>
+      </td>
+      <td class="add-req">
+        • HZB equivalent required<br>
+        • IELTS 5.5 / B2 First 160 mandatory certificate<br>
+        • German A1 module within program<br>
+        • VPD from uni-assist mandatory<br>
+        • APS mandatory: India / China / Vietnam<br>
+        • No SAT/GRE/GMAT
+      </td>
+      <td><span class="none-tag">None stated</span></td>
+    </tr>
+
+    <!-- 10 HS Landshut -->
+    <tr>
+      <td class="num">10</td>
+      <td>
+        <div class="uni-name">HS Landshut</div>
+        <div class="uni-sub">University of Applied Sciences Landshut</div>
+      </td>
+      <td><span class="city">Landshut, Bavaria</span></td>
+      <td><span class="degree-badge">B.Sc.</span></td>
+      <td>
+        <span class="prog-name">Business Information Systems (English track)</span>
+        <span class="note">Verify current English-taught bachelor offerings at go.haw-landshut.de — program availability may vary by intake. Some programs bilingual DE/EN.</span>
+      </td>
+      <td>
+        <span class="lang-badge eng">English B2 (required)</span>
+        <span class="note">For English-track programs. German may be integrated. Confirm current English program list on official site.</span>
+      </td>
+      <td>
+        <div class="deadline-cell">
+          <span class="sem">WS: ~15 July (Non-EU)</span>
+          <span class="date">~15 July</span>
+          <span class="note">Confirm on official portal — dates vary by program</span>
+        </div>
+      </td>
+      <td>
+        <span class="portal-badge via-vpd">VPD via uni-assist</span>
+        <span class="note">Then apply via HS Landshut portal. Confirm English bachelor availability.</span>
+      </td>
+      <td><span class="nc-free">NC-Free (most programs)</span></td>
+      <td>
+        <div class="fee">~€100–150 / sem
+          <span class="extra">Low semester contribution. Confirm non-EU fee policy.</span>
+        </div>
+      </td>
+      <td class="add-req">
+        • HZB equivalent required<br>
+        • English B2 certificate for English-track programs<br>
+        • APS mandatory: India / China / Vietnam<br>
+        • No SAT/GRE/GMAT<br>
+        • ⚠ Confirm English-only bachelor availability at official website before applying
+      </td>
+      <td><span class="none-tag">Confirm per program</span></td>
+    </tr>
+
+  <tr class="section-divider"><td colspan="12">— Saxony —</td></tr>
+
+    <!-- 11 TU Chemnitz -->
+    <tr>
+      <td class="num">11</td>
+      <td>
+        <div class="uni-name">TU Chemnitz</div>
+        <div class="uni-sub">Chemnitz University of Technology</div>
+      </td>
+      <td><span class="city">Chemnitz, Saxony</span></td>
+      <td><span class="degree-badge">B.Sc.</span></td>
+      <td>
+        <span class="prog-name">Foundations in Data Science</span>
+        <span class="note">Fully English; interdisciplinary; statistics, ML, programming focus</span>
+      </td>
+      <td>
+        <span class="lang-badge eng">English B2 (required)</span>
+        <span class="note">Fully English-taught. No German required for admission or studies. B2 proof mandatory.</span>
+      </td>
+      <td>
+        <div class="deadline-cell">
+          <span class="sem">WS: Non-EU</span>
+          <span class="date">15 July</span>
+          <span class="note">Apply 8+ weeks early — incomplete applications rejected. Start uni-assist early.</span>
+        </div>
+      </td>
+      <td>
+        <span class="portal-badge via-uniassist">uni-assist</span>
+        <span class="note">International applicants apply via uni-assist. Then TU Chemnitz SBservice portal. Allow 6–8 wks.</span>
+      </td>
+      <td><span class="nc-free">NC-Free (open admission)</span></td>
+      <td>
+        <div class="fee">~€280 / sem
+          <span class="extra">Includes Deutschlandticket (all German regional trains). Great value.</span>
+        </div>
+      </td>
+      <td class="add-req">
+        • HZB equivalent required<br>
+        • English B2 proof mandatory<br>
+        • APS mandatory: India / China / Vietnam<br>
+        • No SAT/GRE/GMAT<br>
+        • No German language required at all
+      </td>
+      <td><span class="none-tag">None</span></td>
+    </tr>
+
+  <tr class="section-divider"><td colspan="12">— Hamburg —</td></tr>
+
+    <!-- 12 HAW Hamburg -->
+    <tr>
+      <td class="num">12</td>
+      <td>
+        <div class="uni-name">HAW Hamburg</div>
+        <div class="uni-sub">Hamburg Univ. of Applied Sciences</div>
+      </td>
+      <td><span class="city">Hamburg</span></td>
+      <td><span class="degree-badge">B.Sc.</span></td>
+      <td>
+        <span class="prog-name">Information Engineering</span>
+        <span class="note">English program; some German language modules integrated in upper semesters</span>
+      </td>
+      <td>
+        <span class="lang-badge eng">IELTS 6.0 / TOEFL 87 / PTE 59</span>
+        <span class="note">English certificate mandatory. Some German modules in higher semesters.</span>
+      </td>
+      <td>
+        <div class="deadline-cell">
+          <span class="sem">WS: Non-EU — apply very early!</span>
+          <span class="date">1 Oct – 30 Nov (PRIOR year)</span>
+          <span class="note">⚠ Apply Oct–Nov of the PRIOR year. VPD takes 6–8 weeks. Miss window = no admission.</span>
+        </div>
+      </td>
+      <td>
+        <span class="portal-badge via-vpd">VPD via uni-assist</span>
+        <span class="note">Get VPD FIRST (6–8 wks processing), then apply via myHAW portal. Start process by September at the latest.</span>
+      </td>
+      <td><span class="nc-free">NC-Free</span><span class="note">Point system does NOT apply to this program</span></td>
+      <td>
+        <div class="fee">€379 / sem
+          <span class="extra">Includes Hamburg HVV public transport semester ticket.</span>
+        </div>
+      </td>
+      <td class="add-req">
+        • HZB equivalent required<br>
+        • VPD from uni-assist mandatory<br>
+        • IELTS 6.0 / TOEFL 87 / PTE 59 certificate required<br>
+        • APS mandatory: India / China / Vietnam<br>
+        • No SAT/GRE/GMAT<br>
+        • No German required for admission
+      </td>
+      <td><span class="none-tag">No entrance exam stated</span></td>
+    </tr>
+
+  <tr class="section-divider"><td colspan="12">— Baden-Württemberg —</td></tr>
+
+    <!-- 13 TUM Heilbronn -->
+    <tr>
+      <td class="num">13</td>
+      <td>
+        <div class="uni-name">TUM Campus Heilbronn</div>
+        <div class="uni-sub">Technical University of Munich</div>
+      </td>
+      <td><span class="city">Heilbronn, Baden-Württemberg</span></td>
+      <td><span class="degree-badge">B.Sc.</span></td>
+      <td>
+        <span class="prog-name">Management and Data Science</span>
+        <span class="note">Prestigious TUM brand; strong industry connections; highly competitive</span>
+      </td>
+      <td>
+        <span class="lang-badge eng">English (assessed in aptitude process)</span>
+        <span class="note">No English certificate required at application stage. Language proficiency tested in interview/aptitude assessment. No German required.</span>
+      </td>
+      <td>
+        <div class="deadline-cell">
+          <span class="sem">WS only</span>
+          <span class="date">Check TUMonline (typically May–July)</span>
+          <span class="note">Interviews held July–September. Verify 2026/27 deadline at tum.de.</span>
+        </div>
+      </td>
+      <td>
+        <span class="portal-badge via-vpd">VPD via uni-assist</span>
+        <span class="note">+ Apply directly via TUMonline. VPD required for international degrees. Allow 4–6 wks for VPD.</span>
+      </td>
+      <td><span class="nc-proc">Selection (aptitude + interview)</span><span class="note">Competitive; interview-based selection process</span></td>
+      <td>
+        <div class="fee">No tuition
+          <span class="extra">Semester contribution only (~€150). Prestigious program, no tuition cost.</span>
+        </div>
+      </td>
+      <td class="add-req">
+        • HZB equivalent required<br>
+        • CV + motivation letter required<br>
+        • Work experience / internship helpful (optional)<br>
+        • VPD from uni-assist mandatory<br>
+        • APS mandatory: India / China / Vietnam<br>
+        • No IELTS/TOEFL (assessed in interview)<br>
+        • No SAT/GRE/GMAT<br>
+        • No German required
+      </td>
+      <td>
+        <span class="interview-tag">🎤 Online Interview</span>
+        <span class="note">Mandatory online interview. Dates: July–September. English proficiency assessed here. No separate IELTS needed.</span>
+      </td>
+    </tr>
+
+  <tr class="section-divider"><td colspan="12">— Berlin —</td></tr>
+
+    <!-- 14 HTW Berlin -->
+    <tr>
+      <td class="num">14</td>
+      <td>
+        <div class="uni-name">HTW Berlin</div>
+        <div class="uni-sub">Berlin School of Applied Sciences</div>
+      </td>
+      <td><span class="city">Berlin</span></td>
+      <td><span class="degree-badge">B.Sc.</span></td>
+      <td>
+        <span class="prog-name">Cyber Security and Business</span>
+        <span class="note">Unique English cyber security bachelor in Germany; includes mandatory mobility semester (5th sem internship abroad)</span>
+      </td>
+      <td>
+        <span class="lang-badge c1">English C1 (required)</span>
+        <span class="note">IELTS 7.0 / TOEFL iBT 95+. Waived for applicants from English-speaking OECD countries (UK, USA, AUS, etc.).</span>
+      </td>
+      <td>
+        <div class="deadline-cell">
+          <span class="sem">WS: varies by HZB type</span>
+          <span class="date">30 June or 15 July</span>
+          <span class="note">Check program page — deadline varies by qualification type. Highly competitive.</span>
+        </div>
+      </td>
+      <td>
+        <span class="portal-badge via-uniassist">uni-assist</span>
+        <span class="note">+ Hochschulstart.de for first semester. International: via uni-assist (4–6 wks processing).</span>
+      </td>
+      <td><span class="nc-restricted">NC – Restricted</span><span class="note">Unique English program in Germany → very competitive</span></td>
+      <td>
+        <div class="fee">~€310 / sem
+          <span class="extra">Berlin semester fee. No tuition. Includes BVG public transport (Berlin).</span>
+        </div>
+      </td>
+      <td class="add-req">
+        • HZB equivalent required<br>
+        • English C1 mandatory: IELTS 7.0 / TOEFL iBT 95+<br>
+        • Waived for English-speaking OECD country nationals<br>
+        • APS mandatory: India / China / Vietnam<br>
+        • No German required for admission<br>
+        • No SAT/GRE/GMAT<br>
+        • Mandatory internship semester abroad (5th sem)
+      </td>
+      <td><span class="none-tag">No aptitude test / interview stated</span></td>
+    </tr>
+
+    <!-- 15 BHT Berlin -->
+    <tr>
+      <td class="num">15</td>
+      <td>
+        <div class="uni-name">BHT Berlin</div>
+        <div class="uni-sub">Berliner Hochschule für Technik</div>
+      </td>
+      <td><span class="city">Berlin (Wedding)</span></td>
+      <td><span class="degree-badge">B.A./B.Sc.</span></td>
+      <td>
+        <span class="prog-name">International Business (BA) — English track</span>
+        <span class="note">⚠ BHT has very limited English bachelor programs (~3 total). Most bachelor programs are in German. Verify current English bachelor offerings at bht-berlin.de before applying.</span>
+      </td>
+      <td>
+        <span class="lang-badge eng">English (program-specific)</span>
+        <span class="note">TOEFL/IELTS required for English programs. German programs need DSH/TestDaF. Confirm requirement per program.</span>
+      </td>
+      <td>
+        <div class="deadline-cell">
+          <span class="sem">WS: Jan 15 online / Feb 25 docs</span>
+          <span class="date">15 January (online) — very early!</span>
+          <span class="note">⚠ Unusually early deadline. Submit online by 15 Jan, docs by 25 Feb.</span>
+        </div>
+      </td>
+      <td>
+        <span class="portal-badge via-uniassist">uni-assist</span>
+        <span class="note">All international students apply via uni-assist. Then Hochschulstart.de (bachelor) + BHT portal.</span>
+      </td>
+      <td><span class="nc-proc">Varies by program</span><span class="note">40% programs NC-free; confirm per program at bht-berlin.de</span></td>
+      <td>
+        <div class="fee">~€310 / sem
+          <span class="extra">Berlin semester fee. No tuition. Includes public transport.</span>
+        </div>
+      </td>
+      <td class="add-req">
+        • HZB equivalent required<br>
+        • English cert required for English-taught programs<br>
+        • APS mandatory: India / China / Vietnam<br>
+        • No SAT/GRE/GMAT<br>
+        • ⚠ Confirm English bachelor program availability at bht-berlin.de — offerings limited
+      </td>
+      <td><span class="none-tag">Depends on program</span></td>
+    </tr>
+
+  <tr class="section-divider"><td colspan="12">— Saarland —</td></tr>
+
+    <!-- 16 Saarland University -->
+    <tr>
+      <td class="num">16</td>
+      <td>
+        <div class="uni-name">Saarland University</div>
+        <div class="uni-sub">Universität des Saarlandes</div>
+      </td>
+      <td><span class="city">Saarbrücken, Saarland</span></td>
+      <td><span class="degree-badge">B.Sc.</span></td>
+      <td>
+        <span class="prog-name">Computer Science (English track) / Bioinformatics</span>
+        <span class="note">⚠ Most bachelor programs are in German. Saarland has some English-medium tracks and an international program with English modules. Confirm current English bachelor availability at uni-saarland.de — especially the B.Sc. Bioinformatics (English-track) and Cybersecurity programs.</span>
+      </td>
+      <td>
+        <span class="lang-badge eng">English B2 (for English-track programs)</span>
+        <span class="note">German programs require DSH/TestDaF. English-track programs require English B2+. Confirm language requirements per program.</span>
+      </td>
+      <td>
+        <div class="deadline-cell">
+          <span class="sem">WS: Non-EU</span>
+          <span class="date">15 July (typically)</span>
+          <span class="note">Confirm on official portal — varies by program</span>
+        </div>
+      </td>
+      <td>
+        <span class="portal-badge via-uniassist">uni-assist</span>
+        <span class="note">International applicants apply via uni-assist. Then Saarland own portal. VPD may be required. Confirm per program.</span>
+      </td>
+      <td><span class="nc-free">NC-Free (most CS programs)</span><span class="note">Confirm per program — some may be restricted</span></td>
+      <td>
+        <div class="fee">~€300 / sem
+          <span class="extra">Includes semester ticket. No tuition for most programs.</span>
+        </div>
+      </td>
+      <td class="add-req">
+        • HZB equivalent required<br>
+        • English B2 for English-track programs<br>
+        • APS mandatory: India / China / Vietnam<br>
+        • No SAT/GRE/GMAT<br>
+        • ⚠ Confirm English-only bachelor availability — many programs are German. Check uni-saarland.de/en carefully.
+      </td>
+      <td><span class="none-tag">Depends on program</span></td>
+    </tr>
+
+  <tr class="section-divider"><td colspan="12">— North Rhine-Westphalia / Lower Saxony —</td></tr>
+
+    <!-- 17 University of Bielefeld -->
+    <tr>
+      <td class="num">17</td>
+      <td>
+        <div class="uni-name">University of Bielefeld</div>
+        <div class="uni-sub">Universität Bielefeld</div>
+      </td>
+      <td><span class="city">Bielefeld, NRW</span></td>
+      <td><span class="degree-badge">B.Sc.</span></td>
+      <td>
+        <span class="prog-name">Bioinformatics / Computational Science</span>
+        <span class="note">⚠ Most bachelor programs at Bielefeld are German. International/English bachelor tracks are limited. B.Sc. Bioinformatics has English modules. Verify current English-only bachelor programs at uni-bielefeld.de — primarily a German-instruction university at bachelor level.</span>
+      </td>
+      <td>
+        <span class="lang-badge eng">English B2 (for English-track programs)</span>
+        <span class="note">German programs: DSH-2 or TestDaF required. English-track or international programs: English B2+. Confirm per program.</span>
+      </td>
+      <td>
+        <div class="deadline-cell">
+          <span class="sem">WS: Non-EU</span>
+          <span class="date">15 July (typically via uni-assist)</span>
+          <span class="note">Confirm on official portal</span>
+        </div>
+      </td>
+      <td>
+        <span class="portal-badge via-uniassist">uni-assist</span>
+        <span class="note">International applicants apply via uni-assist. Then Bielefeld own portal. Allow 6 wks for processing.</span>
+      </td>
+      <td><span class="nc-free">NC-Free (most programs)</span><span class="note">Confirm per program</span></td>
+      <td>
+        <div class="fee">~€350–400 / sem
+          <span class="extra">Includes NRW semester ticket (all regional trains in NRW). No tuition.</span>
+        </div>
+      </td>
+      <td class="add-req">
+        • HZB equivalent required<br>
+        • English B2 for English-track programs<br>
+        • APS mandatory: India / China / Vietnam<br>
+        • No SAT/GRE/GMAT<br>
+        • ⚠ Confirm English-only bachelor availability at uni-bielefeld.de — most bachelor programs are in German
+      </td>
+      <td><span class="none-tag">Depends on program</span></td>
+    </tr>
+
+    <!-- 18 Clausthal University -->
+    <tr>
+      <td class="num">18</td>
+      <td>
+        <div class="uni-name">Clausthal University of Technology</div>
+        <div class="uni-sub">TU Clausthal</div>
+      </td>
+      <td><span class="city">Clausthal-Zellerfeld, Lower Saxony</span></td>
+      <td><span class="degree-badge">B.Sc./B.Eng.</span></td>
+      <td>
+        <span class="prog-name">Energy and Materials / Mining Engineering (English modules)</span>
+        <span class="note">⚠ TU Clausthal's bachelor programs are primarily German-taught. However, they have international tracks with significant English content and some English-medium programs especially for engineering. Confirm English-only programs at tu-clausthal.de — especially Materials Science and Energy & Resources.</span>
+      </td>
+      <td>
+        <span class="lang-badge b2">English B2 (for English-track)</span>
+        <span class="note">German programs: DSH-2 required. English-track: English B2+. Many programs are bilingual DE/EN. Confirm per program.</span>
+      </td>
+      <td>
+        <div class="deadline-cell">
+          <span class="sem">WS: Non-EU</span>
+          <span class="date">15 July (typically)</span>
+          <span class="note">Confirm on official portal</span>
+        </div>
+      </td>
+      <td>
+        <span class="portal-badge via-uniassist">uni-assist</span>
+        <span class="note">International applicants via uni-assist. Then TU Clausthal own portal.</span>
+      </td>
+      <td><span class="nc-free">NC-Free</span><span class="note">Small university; open admission for most programs</span></td>
+      <td>
+        <div class="fee">~€400 / sem
+          <span class="extra">Includes Lower Saxony semester ticket. No tuition. Very affordable.</span>
+        </div>
+      </td>
+      <td class="add-req">
+        • HZB equivalent required<br>
+        • English B2 for English-track programs<br>
+        • APS mandatory: India / China / Vietnam<br>
+        • No SAT/GRE/GMAT<br>
+        • ⚠ Small, specialized university; confirm English bachelor availability at official site
+      </td>
+      <td><span class="none-tag">None stated (most programs)</span></td>
+    </tr>
+
+  <tr class="section-divider"><td colspan="12">— Schleswig-Holstein —</td></tr>
+
+    <!-- 19 University of Lübeck -->
+    <tr>
+      <td class="num">19</td>
+      <td>
+        <div class="uni-name">University of Lübeck</div>
+        <div class="uni-sub">Universität zu Lübeck</div>
+      </td>
+      <td><span class="city">Lübeck, Schleswig-Holstein</span></td>
+      <td><span class="degree-badge">B.Sc.</span></td>
+      <td>
+        <span class="prog-name">Computer Science / Robotics and Autonomous Systems</span>
+        <span class="note">⚠ Most bachelor programs at Lübeck are German. B.Sc. Computer Science has English modules and international track. B.Sc. Robotics and Autonomous Systems — confirm English instruction level. Verify at uni-luebeck.de before applying.</span>
+      </td>
+      <td>
+        <span class="lang-badge eng">English B2 (for English-track)</span>
+        <span class="note">German programs: DSH-2 or TestDaF. English-track programs: B2+. Confirm per program on official site.</span>
+      </td>
+      <td>
+        <div class="deadline-cell">
+          <span class="sem">WS: Non-EU</span>
+          <span class="date">15 July (typically)</span>
+          <span class="note">Confirm on official portal</span>
+        </div>
+      </td>
+      <td>
+        <span class="portal-badge via-uniassist">uni-assist</span>
+        <span class="note">International applicants via uni-assist. Then Lübeck own portal. Allow 6 wks for processing.</span>
+      </td>
+      <td><span class="nc-restricted">NC – Restricted (CS program)</span><span class="note">Computer Science is competitive. Confirm NC status per program.</span></td>
+      <td>
+        <div class="fee">~€380 / sem
+          <span class="extra">Includes semester ticket. No tuition.</span>
+        </div>
+      </td>
+      <td class="add-req">
+        • HZB equivalent required<br>
+        • English B2 for English-track programs<br>
+        • APS mandatory: India / China / Vietnam<br>
+        • No SAT/GRE/GMAT<br>
+        • ⚠ Confirm English-only bachelor availability — most programs primarily in German. Check uni-luebeck.de carefully.
+      </td>
+      <td><span class="none-tag">Depends on program</span></td>
+    </tr>
+
+  <tr class="section-divider"><td colspan="12">— Crossed Out: No English Bachelor Programs —</td></tr>
+
+    <!-- 20 Frankfurt UAS CROSSED -->
+    <tr class="crossed">
+      <td class="num">20</td>
+      <td>
+        <div class="uni-name">Frankfurt Univ. of Applied Sciences</div>
+        <div class="uni-sub">Frankfurt UAS</div>
+      </td>
+      <td><span class="city">Frankfurt am Main, Hesse</span></td>
+      <td>—</td>
+      <td>
+        <span class="warn-text">❌ NO English-taught bachelor programs</span>
+        <span class="note" style="color:#8B0000">All bachelor programs at Frankfurt UAS are taught in German only. English programs exist only at Master's level. Confirmed on official FAQ. Do not apply here for English bachelor.</span>
+      </td>
+      <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+    </tr>
+
+    <!-- 21 TU Darmstadt CROSSED -->
+    <tr class="crossed">
+      <td class="num">21</td>
+      <td>
+        <div class="uni-name">TU Darmstadt</div>
+        <div class="uni-sub">Technical University Darmstadt</div>
+      </td>
+      <td><span class="city">Darmstadt, Hesse</span></td>
+      <td><span class="degree-badge">B.Sc.</span></td>
+      <td>
+        <span class="warn-text">❌ Cognitive Science — GERMAN program</span>
+        <span class="note" style="color:#8B0000">B.Sc. Cognitive Science at TU Darmstadt is German-taught. DSH-2 (German proficiency) required. M.Sc. Cognitive Science IS in English but that is a Master's degree, not bachelor's. Does not qualify as English bachelor.</span>
+      </td>
+      <td><span class="note" style="color:#8B0000">German DSH-2 required</span></td>
+      <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+    </tr>
+
+    <!-- 22 FH SWF CROSSED -->
+    <tr class="crossed">
+      <td class="num">22</td>
+      <td>
+        <div class="uni-name">FH South Westphalia (FH SWF)</div>
+        <div class="uni-sub">Fachhochschule Südwestfalen</div>
+      </td>
+      <td><span class="city">Iserlohn / Soest / Hagen, NRW</span></td>
+      <td>—</td>
+      <td>
+        <span class="warn-text">❌ No English bachelor programs</span>
+        <span class="note" style="color:#8B0000">All bachelor programs at FH SWF are taught in German (DSH/TestDaF required). English-taught programs are Masters only: Advanced Engineering M.Sc., Informatics &amp; Business M.Sc., IMIS M.A. Not applicable for bachelor applicants.</span>
+      </td>
+      <td><span class="note" style="color:#8B0000">German DSH/TestDaF required</span></td>
+      <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+    </tr>
+
+  </tbody>
+</table>
+</div>
+
+<footer>
+  <strong>LEGEND:</strong><br>
+  VPD = Vorprüfungsdokumentation (pre-review document from uni-assist, required before applying to many German universities) &nbsp;|&nbsp;
+  NC = Numerus Clausus (grade-restricted admission) &nbsp;|&nbsp;
+  HZB = Hochschulzugangsberechtigung (university entrance qualification — Abitur equivalent) &nbsp;|&nbsp;
+  APS = Akademische Prüfstelle (mandatory certificate for applicants from India 🇮🇳, China 🇨🇳, Vietnam 🇻🇳) &nbsp;|&nbsp;
+  WS = Winter Semester (October start) &nbsp;|&nbsp; SS = Summer Semester (March start)<br><br>
+  <strong>SAT / GRE / GMAT:</strong> None of the listed programs require SAT, GRE, or GMAT for bachelor admission.<br>
+  <strong>Pakistani applicants (A-Level / FSc):</strong> Typically need IBCC equivalency certificate + uni-assist VPD — confirm with each university individually.<br>
+  <strong>uni-assist fees:</strong> €75 for first application, €30 for each additional application in the same cycle.<br>
+  <strong>APS:</strong> Apply early — APS processing for India takes 4–12 weeks. Start this process months before deadlines.<br><br>
+  <strong>⚠ Always verify all deadlines, language requirements, and program availability on official university websites and uni-assist.de before applying. This table is a research reference only. Programs and fees may have changed after May 2026.</strong>
+</footer>
+
+</body>
+</html>
